@@ -63,7 +63,9 @@ const Resources = () => {
         <h1>Resources</h1>
         <p className={styles.subtitle}>Access training and appointment resources for all roles</p>
         <div className={styles.emptyState}>
-          <span className={styles.emptyIcon}>📂</span>
+          <span className={styles.emptyIcon}>
+            <FaFolderOpen />
+          </span>
           <p>
             No {selectedPack} pack available for {selectedRole}.
           </p>
@@ -82,25 +84,11 @@ const Resources = () => {
     await downloadMultipleFiles(currentPack.files);
   };
 
-  const getFileTypeIcon = (fileName) => {
-    const ext = fileName.split(".").pop().toLowerCase();
-    const icons = {
-      pdf: "📕",
-      doc: "📘",
-      docx: "📘",
-      xls: "📗",
-      xlsx: "📗",
-      jpg: "🖼️",
-      jpeg: "🖼️",
-      png: "🖼️",
-      gif: "🖼️",
-    };
-    return icons[ext] || "📄";
-  };
-
   return (
     <div className={styles.resourcesPage}>
-      <h1>📚 Resources</h1>
+      <h1>
+        <FaBook /> Resources
+      </h1>
       <p className={styles.subtitle}>Access training and appointment resources for all roles</p>
 
       {/* Progress indicator */}
@@ -182,7 +170,19 @@ const Resources = () => {
             headerRight={
               currentPack.files.length > 0 && (
                 <button className={styles.downloadAllBtn} onClick={handleDownloadAll} disabled={isDownloading}>
-                  {isDownloading ? "⏳ Downloading..." : `⬇️ Download All (${currentPack.files.length})`}
+                  <>
+                    {isDownloading ? (
+                      <>
+                        <MdCloudDownload className={styles.spinning} />
+                        Downloading...
+                      </>
+                    ) : (
+                      <>
+                        <FaDownload />
+                        Download All ({currentPack.files.length})
+                      </>
+                    )}
+                  </>
                 </button>
               )
             }
@@ -195,30 +195,34 @@ const Resources = () => {
               </div>
             ) : (
               <div className={styles.fileGrid}>
-                {currentPack.files.map((file, index) => (
-                  <div key={index} className={styles.fileCard}>
-                    <div className={styles.fileIcon}>{getFileIcon(file.name)}</div>
-                    <div className={styles.fileInfo}>
-                      <div className={styles.fileName} title={file.name}>
-                        {file.name}
+                {currentPack.files.map((file, index) => {
+                  const FileIcon = getFileIcon(file.name);
+
+                  return (
+                    <div key={index} className={styles.fileCard}>
+                      <div className={styles.fileIcon}><FileIcon /></div>
+                      <div className={styles.fileInfo}>
+                        <div className={styles.fileName} title={file.name}>
+                          {file.name}
+                        </div>
+                        <div className={styles.fileMeta}>
+                          <span className={styles.fileType}>{file.name.split(".").pop().toUpperCase()}</span>
+                          <span className={styles.fileSize}>
+                            {file.size ? `${(file.size / 1024).toFixed(1)} KB` : ""}
+                          </span>
+                        </div>
                       </div>
-                      <div className={styles.fileMeta}>
-                        <span className={styles.fileType}>{file.name.split(".").pop().toUpperCase()}</span>
-                        <span className={styles.fileSize}>
-                          {file.size ? `${(file.size / 1024).toFixed(1)} KB` : ""}
-                        </span>
-                      </div>
+                      <button
+                        className={styles.downloadBtn}
+                        onClick={() => handleDownload(file)}
+                        title="Download file"
+                        disabled={isDownloading}
+                      >
+                        {isDownloading ? <MdCloudDownload className={styles.spinning} /> : <FaDownload />}
+                      </button>
                     </div>
-                    <button
-                      className={styles.downloadBtn}
-                      onClick={() => handleDownload(file)}
-                      title="Download file"
-                      disabled={isDownloading}
-                    >
-                      {isDownloading ? <MdCloudDownload className={styles.spinning} /> : <FaDownload />}
-                    </button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </Card>

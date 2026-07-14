@@ -3,6 +3,9 @@ import Card from "@components/common/Card";
 import { departments, roles } from "@data/mockData";
 import { downloadFromBase64, fileUrlFromBase64 } from "@utils/fileStorage";
 import styles from "./Forms.module.css";
+import { FaFileAlt } from "react-icons/fa";
+import ApplicationCard from "@components/forms/ApplicationCard"
+import { mockApps } from "@data/mockData";
 
 const Forms = () => {
   const [applications, setApplications] = useState([]);
@@ -10,6 +13,9 @@ const Forms = () => {
   const [selectedRole, setSelectedRole] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
 
+  const handleViewDocument = (() => {})
+  const handleDownloadDocument = (() => {})
+  
   const renderDocuments = (documents) => {
     if (!documents || documents.length === 0) {
       return <p>No documents uploaded</p>;
@@ -19,7 +25,9 @@ const Forms = () => {
       <div className={styles.documentList}>
         {documents.map((doc, index) => (
           <div key={index} className={styles.documentItem}>
-            <span className={styles.docName}>📄 {doc.name}</span>
+            <span className={styles.docName}>
+              <FaFileAlt /> {doc.name}
+            </span>
             <div className={styles.docActions}>
               <button className={styles.viewDocBtn} onClick={() => handleViewDocument(doc.data, doc.name)}>
                 View
@@ -39,56 +47,7 @@ const Forms = () => {
       setApplications(JSON.parse(stored));
     } else {
       // Add mock data if empty
-      const mockApps = [
-        {
-          id: 1,
-          studentName: "John Doe",
-          studentNumber: "20210001",
-          email: "john@cput.ac.za",
-          department: "Computer Science",
-          role: "Teaching Assistant",
-          courses: "Programming 101",
-          status: "pending",
-          trainingCompleted: false,
-          appointed: false,
-          applicationDate: "2024-01-15",
-          trainingDate: null,
-          appointmentDate: null,
-          documents: ["cv.pdf"],
-        },
-        {
-          id: 2,
-          studentName: "Jane Smith",
-          studentNumber: "20210002",
-          email: "jane@cput.ac.za",
-          department: "Mathematics",
-          role: "Tutor",
-          courses: "Calculus",
-          status: "training_completed",
-          trainingCompleted: true,
-          appointed: false,
-          applicationDate: "2024-01-14",
-          trainingDate: "2024-02-01",
-          appointmentDate: null,
-          documents: ["cv.pdf", "transcript.pdf"],
-        },
-        {
-          id: 3,
-          studentName: "Bob Johnson",
-          studentNumber: "20210003",
-          email: "bob@cput.ac.za",
-          department: "Physics",
-          role: "Mentor",
-          courses: "Physics 101",
-          status: "appointed",
-          trainingCompleted: true,
-          appointed: true,
-          applicationDate: "2024-01-10",
-          trainingDate: "2024-01-20",
-          appointmentDate: "2024-02-01",
-          documents: ["cv.pdf"],
-        },
-      ];
+     
       setApplications(mockApps);
       localStorage.setItem("applications", JSON.stringify(mockApps));
     }
@@ -227,47 +186,15 @@ const Forms = () => {
             <p>No applications found</p>
           ) : (
             filtered.map((app) => (
-              <div key={app.id} className={styles.applicationCard}>
-                <div className={styles.appHeader}>
-                  <div>
-                    <h4>{app.studentName}</h4>
-                    <span className={styles.roleBadge}>{app.role}</span>
-                  </div>
-                  <span className={`${styles.status} ${getStatusColor(app)}`}>{getStatusLabel(app)}</span>
-                </div>
-                <div className={styles.appDetails}>
-                  <p>
-                    <strong>Student #:</strong> {app.studentNumber}
-                  </p>
-                  <p>
-                    <strong>Department:</strong> {app.department}
-                  </p>
-                  <p>
-                    <strong>Role:</strong> {app.role}
-                  </p>
-                  <p>
-                    <strong>Courses:</strong> {app.courses}
-                  </p>
-                  <p>
-                    <strong>Applied:</strong> {app.applicationDate}
-                  </p>
-                  {app.trainingDate && (
-                    <p>
-                      <strong>Training Date:</strong> {app.trainingDate}
-                    </p>
-                  )}
-                  {app.appointmentDate && (
-                    <p>
-                      <strong>Appointment Date:</strong> {app.appointmentDate}
-                    </p>
-                  )}
-                  <div className={styles.documentsSection}>
-                    <strong>Documents:</strong>
-                    {renderDocuments(app.documents)}
-                  </div>
-                </div>
-                {renderActions(app)}
-              </div>
+              <ApplicationCard
+                key={app.id}
+                application={app}
+                statusLabel={getStatusLabel(app)}
+                statusClass={getStatusColor(app)}
+                onUpdateStatus={updateStatus}
+                onViewDocument={handleViewDocument}
+                onDownloadDocument={handleDownloadDocument}
+              />
             ))
           )}
         </div>

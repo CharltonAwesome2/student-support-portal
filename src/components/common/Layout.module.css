@@ -59,3 +59,44 @@
   margin: 2rem auto;
   padding: 0 2rem;
 }
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.portalIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.portalLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #777;
+  letter-spacing: 0.05em;
+}
+
+.portalBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.studentPortal {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.adminPortal {
+  background: #f3e5f5;
+  color: #6a1b9a;
+}

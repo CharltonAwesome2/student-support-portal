@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import Card from "@components/common/Card";
 import { mockUsers } from "@data/mockData";
 import styles from "./Users.module.css";
+// import { FaHourglassStart } from "react-icons/fa";
 
 const Users = () => {
   const [users, setUsers] = useState([]);
@@ -18,9 +19,7 @@ const Users = () => {
   }, []);
 
   const toggleApproval = (userId) => {
-    const updatedUsers = users.map(user => 
-      user.id === userId ? { ...user, approved: !user.approved } : user
-    );
+    const updatedUsers = users.map((user) => (user.id === userId ? { ...user, approved: !user.approved } : user));
     setUsers(updatedUsers);
     localStorage.setItem("users", JSON.stringify(updatedUsers));
   };
@@ -45,7 +44,7 @@ const Users = () => {
               </tr>
             </thead>
             <tbody>
-              {users.map(user => (
+              {users.map((user) => (
                 <tr key={user.id}>
                   <td>{user.name}</td>
                   <td>{user.email}</td>
@@ -56,7 +55,7 @@ const Users = () => {
                     </span>
                   </td>
                   <td>
-                    <button 
+                    <button
                       className={user.approved ? styles.revokeBtn : styles.approveBtn}
                       onClick={() => toggleApproval(user.id)}
                     >

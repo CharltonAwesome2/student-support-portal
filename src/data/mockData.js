@@ -56,5 +56,57 @@ export const mockUsers = [
     appointmentDate: null,
   },
 ];
+
+ export const mockApps = [
+        {
+          id: 1,
+          studentName: "John Doe",
+          studentNumber: "20210001",
+          email: "john@cput.ac.za",
+          department: "Computer Science",
+          role: "Teaching Assistant",
+          courses: "Programming 101",
+          status: "pending",
+          trainingCompleted: false,
+          appointed: false,
+          applicationDate: "2024-01-15",
+          trainingDate: null,
+          appointmentDate: null,
+          documents: ["cv.pdf"],
+        },
+        {
+          id: 2,
+          studentName: "Jane Smith",
+          studentNumber: "20210002",
+          email: "jane@cput.ac.za",
+          department: "Mathematics",
+          role: "Tutor",
+          courses: "Calculus",
+          status: "training_completed",
+          trainingCompleted: true,
+          appointed: false,
+          applicationDate: "2024-01-14",
+          trainingDate: "2024-02-01",
+          appointmentDate: null,
+          documents: ["cv.pdf", "transcript.pdf"],
+        },
+        {
+          id: 3,
+          studentName: "Bob Johnson",
+          studentNumber: "20210003",
+          email: "bob@cput.ac.za",
+          department: "Physics",
+          role: "Mentor",
+          courses: "Physics 101",
+          status: "appointed",
+          trainingCompleted: true,
+          appointed: true,
+          applicationDate: "2024-01-10",
+          trainingDate: "2024-01-20",
+          appointmentDate: "2024-02-01",
+          documents: ["cv.pdf"],
+        },
+      ];
+
 const placeholderPDF =
   "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PAovVGl0bGUgKEV4YW1wbGUpCi9Qcm9kdWNlciAoU2FtcGxlKQo+PgplbmRvYmoKMiAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMyAwIFIKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9Db3VudCAxCi9LaWRzIFs0IDAgUl0KPj4KZW5kb2JqCjQgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL01lZGlhQm94IFswIDAgNjEyIDc5Ml0KL1BhcmVudCAzIDAgUgovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMSA1IDAgUgo+Pgo+PgovQ29udGVudHMgNiAwIFIKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+CmVuZG9iago2IDAgb2JqCjw8IC9MZW5ndGggNyAwIFIgPj4Kc3RyZWFtCkJUIC9GMSAyNCBUZiAoRXhhbXBsZSkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjUwCmVuZG9iagp4cmVmCjAgOCAwMDAwMDAwMCA2NTUzNSBmCjAwMDAwMDAwMTUgMDAwMDAgbgowMDAwMDAwMDcwIDAwMDAwIG4KMDAwMDAwMDExNSAwMDAwMCBuCjAwMDAwMDAxNjMgMDAwMDAgbgowMDAwMDAwMzA0IDAwMDAwIG4KMDAwMDAwMDM3NiAwMDAwMCBuCjAwMDAwMDA0MjggMDAwMDAgbgp0cmFpbGVyCjw8Ci9TaXplIDgKL1Jvb3QgMiAwIFIKPj4Kc3RhcnR4cmVmCjQ1NwolJUVPRgo=";

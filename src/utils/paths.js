@@ -1,55 +1,55 @@
-/**
- * Get the correct file path considering the base URL
- * @param {string} path - The file path
- * @returns {string} - The corrected path
- */
+import {
+  FaFilePdf,
+  FaFileWord,
+  FaFileExcel,
+  FaFileImage,
+  FaFilePowerpoint,
+  FaFileArchive,
+  FaFileAlt,
+} from "react-icons/fa";
+
+
 export const getFilePath = (path) => {
-  const baseUrl = import.meta.env.BASE_URL || '/';
-  
+  const baseUrl = import.meta.env.BASE_URL || "/";
+
   // If path already starts with / or http, return as is
-  if (path.startsWith('/') || path.startsWith('http')) {
+  if (path.startsWith("/") || path.startsWith("http")) {
     return path;
   }
-  
+
   // If path starts with ./ or ../, keep it relative
-  if (path.startsWith('./') || path.startsWith('../')) {
+  if (path.startsWith("./") || path.startsWith("../")) {
     return path;
   }
-  
+
   // Otherwise, prepend the base URL
   return `${baseUrl}${path}`;
 };
 
-/**
- * Get the file extension from a filename
- * @param {string} filename - The filename
- * @returns {string} - The file extension
- */
 export const getFileExtension = (filename) => {
-  return filename.split('.').pop().toLowerCase();
+    // console.log("filename", filename);
+    // return "pdf";
+  return filename ? filename.split(".").pop().toLowerCase() : "pdf";
 };
 
-/**
- * Get a file icon based on file type
- * @param {string} filename - The filename
- * @returns {string} - The emoji icon
- */
 export const getFileIcon = (filename) => {
   const ext = getFileExtension(filename);
+
   const icons = {
-    pdf: '📕',
-    doc: '📘',
-    docx: '📘',
-    xls: '📗',
-    xlsx: '📗',
-    jpg: '🖼️',
-    jpeg: '🖼️',
-    png: '🖼️',
-    gif: '🖼️',
-    ppt: '📊',
-    pptx: '📊',
-    zip: '📦',
-    rar: '📦'
+    pdf: FaFilePdf,
+    doc: FaFileWord,
+    docx: FaFileWord,
+    xls: FaFileExcel,
+    xlsx: FaFileExcel,
+    jpg: FaFileImage,
+    jpeg: FaFileImage,
+    png: FaFileImage,
+    gif: FaFileImage,
+    ppt: FaFilePowerpoint,
+    pptx: FaFilePowerpoint,
+    zip: FaFileArchive,
+    rar: FaFileArchive,
   };
-  return icons[ext] || '📄';
+
+  return icons[ext] || FaFileAlt;
 };

@@ -113,26 +113,6 @@ export const getResourcePack = (role, type) => {
 
 export const getAllRoles = () => Object.keys(resourcePacks);
 
-export const getFileType = (fileName) => {
-  const extension = fileName.split('.').pop().toLowerCase();
-  if (['pdf'].includes(extension)) return 'pdf';
-  if (['doc', 'docx'].includes(extension)) return 'word';
-  if (['xls', 'xlsx'].includes(extension)) return 'excel';
-  if (['jpg', 'jpeg', 'png', 'gif'].includes(extension)) return 'image';
-  return 'other';
-};
-
-export const getFileIcon = (fileName) => {
-  const type = getFileType(fileName);
-  const icons = {
-    pdf: '📕',
-    word: '📘',
-    excel: '📗',
-    image: '🖼️',
-    other: '📄'
-  };
-  return icons[type] || '📄';
-};
 
 export const formatFileSize = (size) => {
   if (size < 1024) return size + ' KB';

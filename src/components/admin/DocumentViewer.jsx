@@ -85,7 +85,7 @@ const DocumentViewer = ({ file, onClose }) => {
       // Try multiple possible paths
       const paths = [
         file.path,
-        `/ta-portal/resources/${role}/${packType}/${fileName}`,
+        `/student-support-portal/resources/${role}/${packType}/${fileName}`,
         `/resources/${role}/${packType}/${fileName}`,
         `./resources/${role}/${packType}/${fileName}`,
         `resources/${role}/${packType}/${fileName}`
@@ -149,7 +149,7 @@ const DocumentViewer = ({ file, onClose }) => {
       const role = encodeURIComponent(file.role || '');
       const packType = file.packType || 'training';
       const fileName = encodeURIComponent(file.name);
-      const path = `/ta-portal/resources/${role}/${packType}/${fileName}`;
+      const path = `/student-support-portal/resources/${role}/${packType}/${fileName}`;
       window.open(path, '_blank');
     }
   };
