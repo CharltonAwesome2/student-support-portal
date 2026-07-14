@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/ta-portal/",
+  base: "/student-support-portal/",
   server: {
     port: 5174,
   },
