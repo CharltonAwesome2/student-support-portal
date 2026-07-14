@@ -1,3 +1,5 @@
+import { FileService } from '@services/fileService';
+
 /**
  * Get the correct file path considering the base URL
  * @param {string} path - The file path
@@ -32,24 +34,8 @@ export const getFileExtension = (filename) => {
 /**
  * Get a file icon based on file type
  * @param {string} filename - The filename
- * @returns {string} - The emoji icon
+ * @returns {React.Component} - The icon component
  */
 export const getFileIcon = (filename) => {
-  const ext = getFileExtension(filename);
-  const icons = {
-    pdf: '📕',
-    doc: '📘',
-    docx: '📘',
-    xls: '📗',
-    xlsx: '📗',
-    jpg: '🖼️',
-    jpeg: '🖼️',
-    png: '🖼️',
-    gif: '🖼️',
-    ppt: '📊',
-    pptx: '📊',
-    zip: '📦',
-    rar: '📦'
-  };
-  return icons[ext] || '📄';
+  return FileService.getFileIcon(filename);
 };

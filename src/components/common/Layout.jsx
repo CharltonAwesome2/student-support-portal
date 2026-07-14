@@ -12,7 +12,7 @@ const Layout = () => {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link to="/" className={styles.logo}>
-            <img src="/cput-logo.png" alt="CPUT Logo" className={styles.logoImg} />
+            <img src="cput-emblem.jpg" alt="CPUT Logo" className={styles.logoImg} />
             <span><FaGraduationCap /> TA Portal</span>
           </Link>
           <nav className={styles.nav}>

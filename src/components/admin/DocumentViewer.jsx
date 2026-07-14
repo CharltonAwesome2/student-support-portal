@@ -1,158 +1,80 @@
-import React, { useState, useEffect } from "react";
-import { 
-  FaDownload, 
-  FaTimes, 
-  FaSpinner,
-  FaFilePdf,
-  FaFileWord,
-  FaFileExcel,
-  FaFileImage,
-  FaEye
-} from "react-icons/fa";
-import { MdInsertDriveFile } from "react-icons/md";
-import styles from "./DocumentViewer.module.css";
+// DocumentViewer.jsx
+import React, { useState, useEffect, useCallback } from 'react';
+import { FaDownload, FaTimes, FaSpinner } from 'react-icons/fa';
+import { FileService } from '@services/fileService';
+import { FILE_ICONS, FILE_TYPES } from '@constants/fileTypes';
+import styles from './DocumentViewer.module.css';
 
 const DocumentViewer = ({ file, onClose }) => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [fileUrl, setFileUrl] = useState(null);
+  const [state, setState] = useState({
+    isLoading: true,
+    error: null,
+    fileUrl: null
+  });
 
-  useEffect(() => {
-    if (file) {
-      loadFile();
-    }
-    
-    return () => {
-      if (fileUrl) {
-        window.URL.revokeObjectURL(fileUrl);
-      }
-    };
-  }, [file]);
+  const loadFile = useCallback(async () => {
+    if (!file) return;
 
-  const getFileType = (fileName) => {
-    const extension = fileName.split('.').pop().toLowerCase();
-    if (['pdf'].includes(extension)) return 'pdf';
-    if (['doc', 'docx'].includes(extension)) return 'word';
-    if (['xls', 'xlsx'].includes(extension)) return 'excel';
-    if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(extension)) return 'image';
-    if (['txt', 'log'].includes(extension)) return 'text';
-    return 'other';
-  };
+    setState(prev => ({ ...prev, isLoading: true, error: null }));
 
-  const getMimeType = (fileName) => {
-    const extension = fileName.split('.').pop().toLowerCase();
-    const mimeTypes = {
-      pdf: 'application/pdf',
-      doc: 'application/msword',
-      docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      xls: 'application/vnd.ms-excel',
-      xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      jpg: 'image/jpeg',
-      jpeg: 'image/jpeg',
-      png: 'image/png',
-      gif: 'image/gif',
-      webp: 'image/webp',
-      txt: 'text/plain',
-      zip: 'application/zip',
-      rar: 'application/x-rar-compressed'
-    };
-    return mimeTypes[extension] || 'application/octet-stream';
-  };
-
-  const getFileIcon = (fileName) => {
-    const type = getFileType(fileName);
-    const icons = {
-      pdf: <FaFilePdf />,
-      word: <FaFileWord />,
-      excel: <FaFileExcel />,
-      image: <FaFileImage />,
-      text: <FaFileWord />,
-      other: <MdInsertDriveFile />
-    };
-    return icons[type] || <MdInsertDriveFile />;
-  };
-
-  const loadFile = async () => {
-    setIsLoading(true);
-    setError(null);
-    
     try {
-      // Construct the path
       const role = encodeURIComponent(file.role || '');
       const packType = file.packType || 'training';
       const fileName = encodeURIComponent(file.name);
       
-      // Try multiple possible paths
       const paths = [
         file.path,
-        `/ta-portal/resources/${role}/${packType}/${fileName}`,
         `/resources/${role}/${packType}/${fileName}`,
-        `./resources/${role}/${packType}/${fileName}`,
-        `resources/${role}/${packType}/${fileName}`
+        `./resources/${role}/${packType}/${fileName}`
       ].filter(Boolean);
 
-      console.log('Trying paths for file:', file.name);
-      
       let loaded = false;
       let lastError = null;
 
       for (const path of paths) {
         try {
-          console.log('Attempting:', path);
-          const response = await fetch(path);
-          
-          if (response.ok) {
-            // Get the blob with correct MIME type
-            const mimeType = getMimeType(file.name);
-            const blob = await response.blob();
-            
-            // Create blob with correct type
-            const correctBlob = new Blob([blob], { type: mimeType });
-            const url = window.URL.createObjectURL(correctBlob);
-            
-            setFileUrl(url);
-            loaded = true;
-            setIsLoading(false);
-            console.log('Successfully loaded from:', path);
-            break;
-          } else {
-            console.log(`Failed (${response.status}):`, path);
-            lastError = `Status ${response.status}`;
-          }
+          const blob = await FileService.loadFile(path, file.name);
+          const url = FileService.createObjectURL(blob);
+          setState(prev => ({ ...prev, fileUrl: url, isLoading: false }));
+          loaded = true;
+          break;
         } catch (err) {
-          console.log('Error fetching:', path, err.message);
           lastError = err.message;
+          console.warn(`Failed to load from ${path}:`, err);
         }
       }
 
       if (!loaded) {
-        throw new Error(`Could not load file. Last error: ${lastError}`);
+        throw new Error(`Could not load file: ${lastError}`);
       }
     } catch (err) {
-      console.error('Error loading file:', err);
-      setError(`Unable to load file: ${err.message}`);
-      setIsLoading(false);
+      setState(prev => ({ 
+        ...prev, 
+        error: `Unable to load file: ${err.message}`,
+        isLoading: false 
+      }));
     }
-  };
+  }, [file]);
 
-  const handleDownload = () => {
-    if (fileUrl) {
-      // Use the blob URL directly
+  useEffect(() => {
+    loadFile();
+    return () => {
+      if (state.fileUrl) {
+        FileService.revokeObjectURL(state.fileUrl);
+      }
+    };
+  }, [file, loadFile]);
+
+  const handleDownload = useCallback(() => {
+    if (state.fileUrl) {
       const link = document.createElement('a');
-      link.href = fileUrl;
+      link.href = state.fileUrl;
       link.download = file.name;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-    } else {
-      // Fallback: open the file directly
-      const role = encodeURIComponent(file.role || '');
-      const packType = file.packType || 'training';
-      const fileName = encodeURIComponent(file.name);
-      const path = `/ta-portal/resources/${role}/${packType}/${fileName}`;
-      window.open(path, '_blank');
     }
-  };
+  }, [state.fileUrl, file]);
 
   const handleClose = () => {
     if (fileUrl) {
