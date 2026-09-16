@@ -2,6 +2,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem;
+  min-width: 90vw !important;
 }
 
 .dashboard h1 {
@@ -92,6 +93,12 @@
   gap: 1.25rem;
 }
 
+.statsGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
 .statNumber {
   font-size: 2.5rem;
   font-weight: bold;
@@ -151,47 +158,49 @@
   font-size: 0.85rem;
 }
 
-.roleStatDetails span strong {
-  color: #1a237e;
-}
-
-/* Human Capital Page */
-.humanCapitalGrid {
+/* Department Statistics */
+.departmentStats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+  max-height: 400px;
+  overflow-y: auto;
 }
 
-.statCard {
-  background: linear-gradient(135deg, #f8f9fa, #f0f2f5);
-  padding: 1.5rem;
-  border-radius: 12px;
-  text-align: center;
-  transition: all 0.3s ease;
-  border: 1px solid #e9ecef;
+.deptStatItem {
+  background: #f8f9fa;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border-left: 4px solid #4caf50;
+  transition: all 0.2s;
 }
 
-.statCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-  border-color: #1a237e;
+.deptStatItem:hover {
+  background: #f0f2f5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
 }
 
-.statCard h4 {
-  color: #666;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.number {
-  font-size: 2.5rem;
-  font-weight: bold;
+.deptStatItem h4 {
+  margin: 0 0 0.5rem 0;
   color: #1a237e;
-  line-height: 1.2;
+  font-size: 0.95rem;
+}
+
+.deptStatDetails {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.deptStatDetails span {
+  background: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  color: #555;
+  font-size: 0.85rem;
 }
 
 /* Reports Page */
@@ -237,78 +246,40 @@
   color: #1a237e;
 }
 
-/* Recent Applications List */
-.recentList {
-  min-height: 100px;
-  color: #666;
+/* Breakdown Grid for Reports */
+.breakdownGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
 }
 
-.recentItem {
+.breakdownItem {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #f0f0f0;
+  background: #f8f9fa;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s;
 }
 
-.recentItem:last-child {
-  border-bottom: none;
+.breakdownItem:hover {
+  background: #f0f2f5;
 }
 
-.recentItem .name {
-  font-weight: 500;
-  color: #333;
+.breakdownLabel {
+  color: #555;
+  font-size: 0.9rem;
 }
 
-.recentItem .role {
-  font-size: 0.85rem;
-  color: #666;
-  background: #f0f4ff;
-  padding: 0.2rem 0.6rem;
-  border-radius: 12px;
-}
-
-.recentItem .status {
-  font-size: 0.8rem;
+.breakdownCount {
+  background: #1a237e;
+  color: white;
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
-  font-weight: 500;
-}
-
-.recentItem .status.pending {
-  background: #fff3e0;
-  color: #e65100;
-}
-
-.recentItem .status.training {
-  background: #e3f2fd;
-  color: #0d47a1;
-}
-
-.recentItem .status.appointed {
-  background: #e8f5e9;
-  color: #1b5e20;
-}
-
-.recentItem .status.rejected {
-  background: #ffebee;
-  color: #b71c1c;
-}
-
-/* Empty State */
-.emptyState {
-  text-align: center;
-  padding: 2rem;
-  color: #999;
-}
-
-.emptyState .emptyIcon {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
-}
-
-.emptyState p {
-  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 /* Responsive Design */
@@ -316,6 +287,10 @@
   .dashboardLayout {
     grid-template-columns: 200px 1fr;
     gap: 1.5rem;
+  }
+  
+  .statsGrid2 {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -355,6 +330,10 @@
     gap: 0.75rem;
   }
   
+  .statsGrid2 {
+    grid-template-columns: 1fr;
+  }
+  
   .statNumber {
     font-size: 2rem;
   }
@@ -363,17 +342,17 @@
     grid-template-columns: 1fr;
   }
   
-  .humanCapitalGrid {
-    grid-template-columns: 1fr 1fr;
+  .departmentStats {
+    grid-template-columns: 1fr;
+    max-height: 300px;
   }
   
   .reportGrid {
     grid-template-columns: 1fr 1fr;
   }
   
-  .recentItem {
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .breakdownGrid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -395,15 +374,16 @@
     font-size: 1.5rem;
   }
   
-  .humanCapitalGrid {
-    grid-template-columns: 1fr;
-  }
-  
   .reportGrid {
     grid-template-columns: 1fr;
   }
   
   .roleStatDetails {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .deptStatDetails {
     flex-direction: column;
     gap: 0.25rem;
   }
@@ -421,16 +401,34 @@
   }
 }
 
-.statCard, .reportItem, .roleStatItem {
+.statCard, .reportItem, .roleStatItem, .deptStatItem {
   animation: fadeInUp 0.5s ease forwards;
 }
 
-.statCard:nth-child(2) {
-  animation-delay: 0.1s;
+/* Chart Grid Layout */
+.chartGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
 }
-.statCard:nth-child(3) {
-  animation-delay: 0.2s;
+
+/* Reports Stats Grid */
+.reportStatsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
-.statCard:nth-child(4) {
-  animation-delay: 0.3s;
+
+/* Responsive for Charts */
+@media (max-width: 1024px) {
+  .chartGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .chartGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 }
